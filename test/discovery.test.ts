@@ -103,6 +103,25 @@ test("the home page declares the public identity behind the site", async () => {
   assert.deepEqual(structuredData.mainEntity.sameAs, ["https://github.com/mcpads"]);
 });
 
+test("each displayed tool version links to that release in the tool's repository", async () => {
+  const home = await readFile("index.html", "utf8");
+  const cards = home.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  const versions = cards.filter((card) => card.includes('class="release"'));
+  assert.ok(versions.length > 0, "the home page must link to published releases");
+
+  for (const card of versions) {
+    const repo = card.match(/<h3>\s*<a href="([^"]+)"/)?.[1];
+    const release = card.match(/<a class="release" href="([^"]+)">([\s\S]*?)<\/a>/);
+    assert.ok(repo && release);
+    const [, url, label] = release;
+    const version = label.replace(/<[^>]*>/g, "").trim().split(/\s+/).at(-1);
+    const tag = url.split("/").at(-1);
+    assert.ok(tag);
+    assert.equal(url, `${repo}/releases/tag/${tag}`);
+    assert.equal(version, tag.startsWith("v") ? tag : `v${tag}`);
+  }
+});
+
 test("the notes hub links to every published note", async () => {
   const hub = await readFile("notes/index.html", "utf8");
   const notePaths = sitePages

@@ -32,14 +32,18 @@ function isPageLanguage(value: string | null): value is PageLanguage {
 }
 
 function readSavedLanguage(): PageLanguage {
-  const savedLanguage = window.localStorage.getItem("page-language");
-  return isPageLanguage(savedLanguage) ? savedLanguage : "ko";
+  try {
+    const savedLanguage = window.localStorage.getItem("page-language");
+    if (isPageLanguage(savedLanguage)) return savedLanguage;
+  } catch {
+    // Storage can be disabled by browser preferences.
+  }
+  return "ko";
 }
 
 function setPageLanguage(language: PageLanguage): void {
   currentPageLanguage = language;
   document.documentElement.lang = language;
-  window.localStorage.setItem("page-language", language);
 
   translatedElements.forEach((element) => {
     element.hidden = element.dataset.copy !== language;
@@ -72,21 +76,19 @@ function updateMenuToggleLabel(isOpen: boolean): void {
   label.textContent = menuLabels[currentPageLanguage];
 }
 
-function closeMobileNavigation(): void {
+function setMobileNavigation(isOpen: boolean): void {
   if (!menuToggle || !siteNavigation) return;
 
-  menuToggle.setAttribute("aria-expanded", "false");
-  siteNavigation.dataset.open = "false";
-  updateMenuToggleLabel(false);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  siteNavigation.dataset.open = String(isOpen);
+  updateMenuToggleLabel(isOpen);
 }
 
-function toggleMobileNavigation(): void {
-  if (!menuToggle || !siteNavigation) return;
-
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  siteNavigation.dataset.open = String(!isOpen);
-  updateMenuToggleLabel(!isOpen);
+function dismissOutsideMenu(event: Event): void {
+  if (siteNavigation?.dataset.open !== "true" || !(event.target instanceof Node)) return;
+  if (!menuToggle?.contains(event.target) && !siteNavigation.contains(event.target)) {
+    setMobileNavigation(false);
+  }
 }
 
 function updateCurrentSection(sectionId: string | null): void {
@@ -107,13 +109,25 @@ function readNavigationSectionPositions(): NavigationSectionPosition[] {
   });
 }
 
+function atPageEnd(): boolean {
+  const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+  return maxScrollY > 0 && window.scrollY >= maxScrollY - 1;
+}
+
 function updateCurrentNavigationSection(): void {
+  if (!navigationSections.length) return;
   const headerHeight = siteHeader?.offsetHeight ?? 0;
-  const viewportMarkerOffset = Math.min(window.innerHeight * 0.3, 240);
-  const markerY = window.scrollY + headerHeight + viewportMarkerOffset;
+  const visibleTop = window.scrollY + headerHeight;
+  const markerY = visibleTop + Math.min(window.innerHeight * 0.25, 180);
+  const pageEnd = atPageEnd() ? {
+    visibleTop,
+    target: document.querySelector(":target")
+      ?.closest<HTMLElement>("[data-navigation-section]")?.dataset.navigationSection,
+  } : undefined;
   const currentSection = findCurrentNavigationSection(
     markerY,
     readNavigationSectionPositions(),
+    pageEnd,
   );
   updateCurrentSection(currentSection);
 }
@@ -130,15 +144,43 @@ function scheduleNavigationUpdate(): void {
 languageButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const language = button.dataset.language ?? null;
-    if (isPageLanguage(language)) setPageLanguage(language);
+    if (!isPageLanguage(language) || language === currentPageLanguage) return;
+
+    // Translations wrap differently. Keep the page end in view across the switch.
+    const keepEnd = atPageEnd();
+    setPageLanguage(language);
+    if (keepEnd) {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    }
+    try {
+      window.localStorage.setItem("page-language", language);
+    } catch {
+      // The current page still switches when this preference cannot be saved.
+    }
   });
 });
 
-menuToggle?.addEventListener("click", toggleMobileNavigation);
-navigationLinks.forEach((link) => link.addEventListener("click", closeMobileNavigation));
+menuToggle?.addEventListener("click", () => {
+  setMobileNavigation(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+siteNavigation?.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest("a")) setMobileNavigation(false);
+});
+document.addEventListener("pointerdown", dismissOutsideMenu);
+document.addEventListener("focusin", dismissOutsideMenu);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteNavigation?.dataset.open === "true") {
+    setMobileNavigation(false);
+    menuToggle?.focus();
+  }
+});
+window.matchMedia("(max-width: 820px)").addEventListener("change", () => setMobileNavigation(false));
+document.documentElement.classList.add("interactive");
 
 window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
 window.addEventListener("resize", scheduleNavigationUpdate);
+window.addEventListener("hashchange", scheduleNavigationUpdate);
+new ResizeObserver(scheduleNavigationUpdate).observe(document.body);
 
 document.querySelectorAll<HTMLElement>("[data-current-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());

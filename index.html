@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="오래된 게임의 코드와 동작을 분석하고, 다시 수정하고 만들 수 있도록 복원하는 작업을 합니다."
+      content="레트로 게임의 코드와 동작을 분석해 한글 패치와 개발 도구를 만듭니다."
     />
     <meta name="author" content="mcpads" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <meta name="theme-color" content="#080b12" />
+    <meta name="theme-color" content="#0b1019" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:locale:alternate" content="en_US" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="mcpads — 레트로 게임 복원" />
     <meta
       property="og:description"
-      content="오래된 게임의 코드와 동작을 분석하고, 다시 수정하고 만들 수 있도록 복원하는 작업을 합니다."
+      content="레트로 게임의 코드와 동작을 분석해 한글 패치와 개발 도구를 만듭니다."
     />
     <meta property="og:url" content="https://mcpads.dev/" />
     <meta property="og:image" content="https://mcpads.dev/og.png" />
@@ -35,7 +35,7 @@
     <meta name="twitter:title" content="mcpads — 레트로 게임 복원" />
     <meta
       name="twitter:description"
-      content="오래된 게임의 코드와 동작을 분석하고, 다시 수정하고 만들 수 있도록 복원하는 작업을 합니다."
+      content="레트로 게임의 코드와 동작을 분석해 한글 패치와 개발 도구를 만듭니다."
     />
     <meta name="twitter:image" content="https://mcpads.dev/og.png" />
     <meta
@@ -60,7 +60,7 @@
         "@id": "https://mcpads.dev/#profile",
         "url": "https://mcpads.dev/",
         "name": "mcpads — 레트로 게임 복원",
-        "description": "오래된 게임의 코드와 동작을 분석하고, 다시 수정하고 만들 수 있도록 복원하는 작업을 합니다.",
+        "description": "레트로 게임의 코드와 동작을 분석해 한글 패치와 개발 도구를 만듭니다.",
         "inLanguage": ["ko", "en"],
         "mainEntity": {
           "@type": "Person",
@@ -72,6 +72,8 @@
             "Retro game localization",
             "Reverse engineering",
             "Emulator tooling",
+            "Pixel art",
+            "Retro game music",
             "Model Context Protocol",
             "Compiler intermediate representations"
           ]
@@ -119,32 +121,12 @@
           data-aria-label-ko="주요 섹션"
           data-aria-label-en="Primary sections"
         >
+          <a href="#tools" data-section-link="tools"><span data-copy="ko">개발 도구</span><span data-copy="en" lang="en" hidden>Tools</span></a>
+          <a href="#work" data-section-link="work"><span data-copy="ko">한글 패치</span><span data-copy="en" lang="en" hidden>Patches</span></a>
           <a href="#retroir" data-section-link="retroir">RetroIR</a>
-          <a href="#work" data-section-link="work">Patches</a>
-          <a href="#tools" data-section-link="tools">Tools</a>
-          <a href="/notes/">Notes</a>
-          <a href="#about" data-section-link="about">About</a>
-          <div class="mobile-navigation-actions">
-            <div
-              class="language-switch"
-              role="group"
-              aria-label="언어 선택"
-              data-aria-label-ko="언어 선택"
-              data-aria-label-en="Choose language"
-            >
-              <button type="button" data-language="ko" aria-pressed="true">KO</button>
-              <button type="button" data-language="en" aria-pressed="false">EN</button>
-            </div>
-            <a
-              class="github-link"
-              href="https://github.com/mcpads"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="mcpads GitHub 프로필, 새 탭"
-              data-aria-label-ko="mcpads GitHub 프로필, 새 탭"
-              data-aria-label-en="mcpads GitHub profile, opens in a new tab"
-            >GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+          <a href="/notes/"><span data-copy="ko">작업 기록</span><span data-copy="en" lang="en" hidden>Notes</span></a>
+          <a href="#about" data-section-link="about"><span data-copy="ko">소개</span><span data-copy="en" lang="en" hidden>About</span></a>
+          <a class="mobile-github" href="https://github.com/mcpads">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
 
         <div class="header-actions">
@@ -172,286 +154,187 @@
     </header>
 
     <main id="main-content">
-      <section
-        id="top"
-        class="hero"
-        aria-label="오래된 게임의 코드와 동작을 분석하고, 다시 수정하고 만들 수 있도록 복원하는 작업을 합니다."
-        data-aria-label-ko="오래된 게임의 코드와 동작을 분석하고, 다시 수정하고 만들 수 있도록 복원하는 작업을 합니다."
-        data-aria-label-en="Reconstructing retro games so they can be understood, modified, and rebuilt."
-      >
+      <section id="top" class="hero">
         <div class="page-shell hero-layout">
-          <div class="hero-copy">
-            <h1 id="hero-heading" data-copy="ko">
-              오래된 게임을 다시 읽고,<br />고치고, 만들 수 있도록.
-            </h1>
-            <h1 data-copy="en" lang="en" hidden>
-              Understand old games.<br />Modify them. Build again.
-            </h1>
-            <p class="hero-description" data-copy="ko">
-              오래된 게임의 코드와 데이터를 분석하고, 실행 중에 어떤 일이 일어나는지 확인합니다.
-              파악한 구조를 바탕으로 게임을 수정하고 다시 만들 수 있는 도구를 개발합니다.
-            </p>
-            <p class="hero-description" data-copy="en" lang="en" hidden>
-              I analyze the code and data in old games and observe what happens as they run.
-              I use that understanding to develop tools for modifying and rebuilding them.
-            </p>
+          <div>
+            <p class="hero-label" lang="en">Retro game reconstruction</p>
+            <h1 data-copy="ko">오래된 게임을<br /><span>다시 만들 수 있게.</span></h1>
+            <h1 data-copy="en" lang="en" hidden>Rebuilding<br /><span>retro games.</span></h1>
+            <p class="hero-description" data-copy="ko">게임의 코드와 동작을 분석해 한글&nbsp;패치와 개발 도구를 만듭니다.</p>
+            <p class="hero-description" data-copy="en" lang="en" hidden>I make tools and Korean&nbsp;patches for classic games.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#retroir">
-                <span data-copy="ko">복원 작업 보기</span>
-                <span data-copy="en" lang="en" hidden>Explore the work</span> <span aria-hidden="true">→</span>
+              <a class="button button-primary" href="#tools">
+                <span data-copy="ko">개발 도구</span><span data-copy="en" lang="en" hidden>Tools</span>
+                <span class="arrow down" aria-hidden="true"></span>
               </a>
-              <a
-                class="button button-secondary"
-                href="https://github.com/mcpads"
-                target="_blank"
-                rel="noopener noreferrer"
-              >GitHub <span aria-hidden="true">↗</span></a>
+              <a class="button" href="#work">
+                <span data-copy="ko">한글 패치</span><span data-copy="en" lang="en" hidden>Patches</span>
+                <span class="arrow down" aria-hidden="true"></span>
+              </a>
             </div>
           </div>
+          <img class="workbench" src="/workbench.svg" width="576" height="360" alt="" fetchpriority="high" />
+        </div>
+      </section>
 
-          <div class="transform-console" aria-hidden="true">
-            <div class="console-header">
-              <span>RETRO RECONSTRUCTION</span>
-              <span class="console-status"><i></i> mcpads</span>
-            </div>
-            <div class="transform-flow">
-              <div class="pixel-block pixel-block-source">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
+      <section id="tools" class="section tools" data-navigation-section="tools" aria-labelledby="tools-heading">
+        <div class="page-shell">
+          <h2 id="tools-heading">
+            <span data-copy="ko">개발 도구</span><span data-copy="en" lang="en" hidden>Tools</span>
+          </h2>
+          <div class="tool-grid">
+            <article class="tool">
+              <svg aria-hidden="true"><use href="/icons.svg#emucap"></use></svg>
+              <div>
+                <h3><a href="https://github.com/mcpads/emucap">emucap</a></h3>
+                <a class="release" href="https://github.com/mcpads/emucap/releases/tag/1.2.0"><span class="sr-only">emucap </span>v1.2.0</a>
+                <p data-copy="ko">에뮬레이터 제어와 메모리 추적</p>
+                <p data-copy="en" lang="en" hidden>Emulator control and tracing</p>
               </div>
-              <span class="flow-line flow-line-to-ir"></span>
-              <div class="pixel-block pixel-block-ir">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i><i></i>
+            </article>
+            <article class="tool">
+              <svg aria-hidden="true"><use href="/icons.svg#tunemend"></use></svg>
+              <div>
+                <h3><a href="https://github.com/mcpads/tunemend">Tunemend</a></h3>
+                <a class="release" href="https://github.com/mcpads/tunemend/releases/tag/v0.1.1"><span class="sr-only">Tunemend </span>v0.1.1</a>
+                <p data-copy="ko">게임 음악과 효과음 제작·편집</p>
+                <p data-copy="en" lang="en" hidden>Music and sound effects</p>
               </div>
-              <span class="flow-line flow-line-to-game"></span>
-              <div class="pixel-block pixel-block-game">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
+            </article>
+            <article class="tool">
+              <svg aria-hidden="true"><use href="/icons.svg#cpu"></use></svg>
+              <div>
+                <h3><a href="https://github.com/mcpads/retro-typed-isa">Retro Typed ISA</a></h3>
+                <p data-copy="ko">CPU 명령어 생성과 정적 검증</p>
+                <p data-copy="en" lang="en" hidden>Code generation and checks</p>
               </div>
-            </div>
-            <div class="transform-labels">
-              <span>ROM</span><span></span><span>IR</span><span></span><span>GAME</span>
-            </div>
-            <p data-copy="ko">ROM의 코드와 데이터를 수정 가능한 구조로 옮기는 작업.</p>
-            <p data-copy="en" lang="en" hidden>
-              Reconstructing ROM code and data in an editable form.
-            </p>
+            </article>
+            <article class="tool">
+              <svg aria-hidden="true"><use href="/icons.svg#patch"></use></svg>
+              <div>
+                <h3><a href="https://github.com/mcpads/create-retro-game-kr-patch">create-kr-patch</a></h3>
+                <a class="release" href="https://github.com/mcpads/create-retro-game-kr-patch/releases/tag/v3.4.0"><span class="sr-only">create-kr-patch </span>v3.4.0</a>
+                <p data-copy="ko">한글 패치 제작·검증용 AI 스킬</p>
+                <p data-copy="en" lang="en" hidden>AI skill for Korean patches</p>
+              </div>
+            </article>
+            <article class="tool">
+              <svg aria-hidden="true"><use href="/icons.svg#dotmend"></use></svg>
+              <div>
+                <h3><a href="https://github.com/mcpads/dotmend">Dotmend</a></h3>
+                <a class="release" href="https://github.com/mcpads/dotmend/releases/tag/v0.3.1"><span class="sr-only">Dotmend </span>v0.3.1</a>
+                <p data-copy="ko">게임 팔레트로 도트 그래픽 편집</p>
+                <p data-copy="en" lang="en" hidden>Palette-based pixel art editor</p>
+              </div>
+            </article>
+            <article class="tool">
+              <svg aria-hidden="true"><use href="/icons.svg#template"></use></svg>
+              <div>
+                <h3>
+                  <a href="https://github.com/mcpads/create-kr-patch-template">
+                    <span data-copy="ko">패치 템플릿</span><span data-copy="en" lang="en" hidden>Patch template</span>
+                  </a>
+                </h3>
+                <p data-copy="ko">프로젝트 구조와 검증 예제</p>
+                <p data-copy="en" lang="en" hidden>Project layout and tests</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="retroir" class="section retroir-section" data-navigation-section="retroir" aria-labelledby="retroir-heading">
+      <section id="work" class="section" data-navigation-section="work" aria-labelledby="patches-heading">
+        <div id="patches" class="page-shell">
+          <div class="section-heading">
+            <h2 id="patches-heading">
+              <span data-copy="ko">한글 패치</span><span data-copy="en" lang="en" hidden>Korean patches</span>
+            </h2>
+            <a class="text-link" href="https://github.com/mcpads/kr-patcher-index">
+              <span data-copy="ko">기기별 목록</span><span data-copy="en" lang="en" hidden>By system</span>
+              <span class="arrow external" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="patch-grid">
+            <a class="patch" href="https://github.com/mcpads/madou-monogatari-kr-patch">
+              <svg aria-hidden="true"><use href="/icons.svg#book"></use></svg>
+              <span data-copy="ko">마도물어</span><span data-copy="en" lang="en" hidden>Madou Monogatari</span>
+              <span class="arrow external" aria-hidden="true"></span>
+            </a>
+            <a class="patch" href="https://github.com/mcpads/puyo-puyo-kr-patch">
+              <svg aria-hidden="true"><use href="/icons.svg#puzzle"></use></svg>
+              <span data-copy="ko">뿌요뿌요</span><span data-copy="en" lang="en" hidden>Puyo Puyo</span>
+              <span class="arrow external" aria-hidden="true"></span>
+            </a>
+            <a class="patch" href="https://github.com/mcpads/parodius-kr-patch">
+              <svg aria-hidden="true"><use href="/icons.svg#ship"></use></svg>
+              <span data-copy="ko">파로디우스</span><span data-copy="en" lang="en" hidden>Parodius</span>
+              <span class="arrow external" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="retroir" class="section" data-navigation-section="retroir" aria-labelledby="retroir-heading">
         <div class="page-shell retroir-layout">
           <div>
-            <p class="section-label" data-copy="ko">레트로 게임 복원과 제작</p>
-            <p class="section-label" data-copy="en" lang="en" hidden>Retro game reconstruction and creation</p>
             <h2 id="retroir-heading">RetroIR</h2>
-            <p class="retroir-lead" data-copy="ko">기존 게임을 분석해 수정하고 다시 만들 수 있는 기반을 개발합니다. 게임의 상태, 규칙, 장면을 중간 표현(IR)으로 기술하고, 원래 기기나 다른 기기에서 실행할 수 있도록 만드는 것이 목표입니다.</p>
-            <p class="retroir-lead" data-copy="en" lang="en" hidden>RetroIR brings together work on understanding, modifying, and rebuilding existing games. The goal is to describe game state, rules, and scenes in an intermediate representation (IR) that can run on the original machine or another target.</p>
-            <p class="retroir-lead" data-copy="ko">코드 재구성, 실행 관찰, 아트 제작은 각각의 도구가 맡습니다. 한글화와 팬 게임 제작에도 분석된 구조와 도구를 활용합니다.</p>
-            <p class="retroir-lead" data-copy="en" lang="en" hidden>Separate tools handle code reconstruction, runtime observation, and art creation. The recovered structures and tools also support localization and fan-game projects.</p>
+            <p data-copy="ko">게임 규칙과 장면을 중간 표현(IR)으로 옮겨 여러 기기에서 실행하는 게 목표입니다.</p>
+            <p data-copy="en" lang="en" hidden>The goal is to run games across systems using one intermediate representation (IR) for rules and scenes.</p>
+            <p data-copy="ko">코드 분석과 컴파일을 위한 내부 툴체인 Anachron을 개발 중입니다.</p>
+            <p data-copy="en" lang="en" hidden>I’m building Anachron, an internal toolchain for analysis and compilation.</p>
           </div>
-          <div class="research-paths">
-            <div>
-              <h3>Anachron</h3>
-              <p data-copy="ko">RetroIR의 내부 툴체인입니다. 기존 게임의 동작을 재생성할 수 있는 모델로 복원하고 새 코드를 컴파일하는 기반을 개발합니다. AI가 제안한 해석은 정적 분석과 실행 관찰로 검증하며, 확인된 범위와 남은 가정을 기록합니다.</p>
-              <p data-copy="en" lang="en" hidden>RetroIR's internal toolchain, under development for reconstructing existing games as regenerable models and compiling new code. It checks AI-proposed interpretations against static analysis and runtime observations, recording the verified scope and remaining assumptions.</p>
-            </div>
-            <div>
-              <h3><a class="text-link" href="https://github.com/mcpads/emucap" target="_blank" rel="noopener noreferrer">emucap ↗</a></h3>
-              <p data-copy="ko">에뮬레이터에서 화면, 메모리, 실행 상태를 관찰하고 제어합니다. 게임이 실제로 무엇을 했는지 확인할 자료를 수집합니다.</p>
-              <p data-copy="en" lang="en" hidden>Observes and controls emulator screens, memory, and execution state, collecting evidence of what the running game did.</p>
-            </div>
-            <div>
-              <h3><a class="text-link" href="https://github.com/mcpads/dotmend" target="_blank" rel="noopener noreferrer">Dotmend ↗</a></h3>
-              <p data-copy="ko">게임의 팔레트와 크기 제약에 맞춰 AI와 함께 도트 아트를 만들고 수정합니다. 사람이 결과를 비교하고 세부 픽셀을 고칠 수 있습니다.</p>
-              <p data-copy="en" lang="en" hidden>Creates and edits pixel art with AI within a game's palette and size constraints. People can compare results and refine individual pixels.</p>
-            </div>
+          <div class="flow" aria-hidden="true">
+            <span><svg><use href="/icons.svg#rom"></use></svg>ROM</span>
+            <span><svg><use href="/icons.svg#ir"></use></svg>IR</span>
+            <span><svg><use href="/icons.svg#game"></use></svg>GAME</span>
           </div>
         </div>
       </section>
 
-      <section
-        id="work"
-        class="section work-section"
-        data-navigation-section="work"
-        aria-label="한글 패치"
-        data-aria-label-ko="한글 패치"
-        data-aria-label-en="Korean patches"
-      >
-        <div id="patches" class="page-shell content-group">
-          <h2 id="patches-heading" data-copy="ko">한글 패치</h2>
-          <h2 data-copy="en" lang="en" hidden>Korean patches</h2>
-          <p class="section-intro" data-copy="ko">한글화에는 대사 번역 외에도 게임 내부를 고치는 일이 필요합니다. 텍스트가 저장된 위치를 찾고, 한글 글꼴을 넣고, 화면에 맞게 출력 코드를 수정했습니다.</p>
-          <p class="section-intro" data-copy="en" lang="en" hidden>Korean localization also requires changes inside the game: finding where text is stored, adding Hangul fonts, and adapting the rendering code to fit the screen.</p>
-
-          <div class="card-grid patch-grid">
-            <article class="project-card">
-              <div class="project-art project-art-madou" aria-hidden="true">
-                <span class="project-art-grid">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </span>
-              </div>
-              <div class="card-content">
-                <h3 data-copy="ko">마도물어 시리즈</h3>
-                <h3 data-copy="en" lang="en" hidden>Madou Monogatari series</h3>
-                <p data-copy="ko">콘솔과 PC로 나온 마도물어 시리즈의 한글 패치입니다.</p>
-                <p data-copy="en" lang="en" hidden>Korean patches for Madou Monogatari on consoles and PCs.</p>
-                <a href="https://github.com/mcpads/madou-monogatari-kr-patch" target="_blank" rel="noopener noreferrer">madou-monogatari-kr-patch <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-art project-art-puyo" aria-hidden="true">
-                <span class="project-art-grid">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </span>
-              </div>
-              <div class="card-content">
-                <h3 data-copy="ko">뿌요뿌요 시리즈</h3>
-                <h3 data-copy="en" lang="en" hidden>Puyo Puyo series</h3>
-                <p data-copy="ko">뿌요뿌요 시리즈의 메뉴와 스토리 대사를 한글로 옮겼습니다.</p>
-                <p data-copy="en" lang="en" hidden>Korean translations of menus and story dialogue in Puyo Puyo games.</p>
-                <a href="https://github.com/mcpads/puyo-puyo-kr-patch" target="_blank" rel="noopener noreferrer">puyo-puyo-kr-patch <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-art project-art-parodius" aria-hidden="true">
-                <span class="project-art-grid">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </span>
-              </div>
-              <div class="card-content">
-                <h3 data-copy="ko">파로디우스 시리즈</h3>
-                <h3 data-copy="en" lang="en" hidden>Parodius series</h3>
-                <p data-copy="ko">파로디우스 시리즈의 화면 텍스트를 한글로 옮겼습니다.</p>
-                <p data-copy="en" lang="en" hidden>Korean translations of on-screen text in Parodius games.</p>
-                <a href="https://github.com/mcpads/parodius-kr-patch" target="_blank" rel="noopener noreferrer">parodius-kr-patch <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
+      <section id="journey" class="section" data-navigation-section="journey" aria-labelledby="notes-heading">
+        <div class="page-shell">
+          <div class="section-heading">
+            <h2 id="notes-heading">
+              <span data-copy="ko">작업 기록</span><span data-copy="en" lang="en" hidden>Notes</span>
+            </h2>
+            <a class="text-link" href="/notes/">
+              <span data-copy="ko">전체 글</span><span data-copy="en" lang="en" hidden>All notes</span>
+              <span class="arrow" aria-hidden="true"></span>
+            </a>
           </div>
-          <p class="legal-note" data-copy="ko">
-            개별 게임 저장소는 각 시리즈 저장소에서 찾을 수 있습니다. 패치의 저작권과 원작의 저작권은 서로 다릅니다.
-          </p>
-          <p class="legal-note" data-copy="en" lang="en" hidden>
-            Individual game repositories are linked from each series. Patch and original-game copyrights remain separate.
-          </p>
-        </div>
-      </section>
-
-      <section
-        id="tools"
-        class="section tools-section"
-        data-navigation-section="tools"
-        aria-label="분석과 수정을 돕는 도구"
-        data-aria-label-ko="분석과 수정을 돕는 도구"
-        data-aria-label-en="Tools for analysis and modification"
-      >
-        <div class="page-shell content-group">
-          <h2 id="tools-heading" data-copy="ko">분석과 수정을 돕는 도구</h2>
-          <h2 data-copy="en" lang="en" hidden>Tools for analysis and modification</h2>
-
-          <div class="card-grid tool-grid">
-            <article class="tool-card">
-              <p class="tool-kind"><span data-copy="ko">에이전트 작업 지침</span><span data-copy="en" lang="en" hidden>Agent instructions</span></p>
-              <h3>create-retro-game-kr-patch</h3>
-              <p data-copy="ko">AI 에이전트가 ROM 분석, 번역, 빌드, 에뮬레이터 확인을 진행할 때 읽는 작업 지침입니다.</p>
-              <p data-copy="en" lang="en" hidden>Instructions for AI agents working on ROM analysis, translation, builds, and emulator checks.</p>
-              <a href="https://github.com/mcpads/create-retro-game-kr-patch" target="_blank" rel="noopener noreferrer">
-                <span data-copy="ko">저장소 보기</span>
-                <span data-copy="en" lang="en" hidden>View repository</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-
-            <article class="tool-card">
-              <p class="tool-kind"><span data-copy="ko">프로젝트 템플릿</span><span data-copy="en" lang="en" hidden>Project template</span></p>
-              <h3>create-kr-patch-template</h3>
-              <p data-copy="ko">한글 패치 프로젝트를 시작할 때 쓰는 템플릿입니다. 원본 게임 자산은 포함하지 않습니다.</p>
-              <p data-copy="en" lang="en" hidden>A template for starting a Korean patch project. Original game assets are not included.</p>
-              <a href="https://github.com/mcpads/create-kr-patch-template" target="_blank" rel="noopener noreferrer">
-                <span data-copy="ko">저장소 보기</span>
-                <span data-copy="en" lang="en" hidden>View repository</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-
-            <article class="tool-card tool-card-beta tool-card-observe">
-              <p class="tool-kind"><span data-copy="ko">에뮬레이터 연결</span><span data-copy="en" lang="en" hidden>Emulator access</span></p>
-              <h3>emucap <span class="status-badge status-beta">BETA</span></h3>
-              <p data-copy="ko">AI 에이전트가 에뮬레이터의 화면과 메모리를 읽고, 입력과 저장 상태를 제어하는 MCP 도구입니다.</p>
-              <p data-copy="en" lang="en" hidden>An MCP tool that lets AI agents read emulator screens and memory, send input, and control save states.</p>
-              <a href="https://github.com/mcpads/emucap" target="_blank" rel="noopener noreferrer">
-                <span data-copy="ko">저장소 보기</span>
-                <span data-copy="en" lang="en" hidden>View repository</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="journey" class="section" aria-label="작업 기록" data-aria-label-ko="작업 기록" data-aria-label-en="Notes">
-        <div class="page-shell reading-column">
-          <h2 id="notes-heading" data-copy="ko">작업 기록</h2>
-          <h2 data-copy="en" lang="en" hidden>Notes</h2>
-          <p data-copy="ko">한글 패치를 만들면서 겪은 문제와 AI에게 작업을 맡기는 방법을 적었습니다.</p>
-          <p data-copy="en" lang="en" hidden>Notes on problems encountered while making Korean patches and working with AI agents.</p>
           <div class="featured-notes">
             <a href="/notes/what-you-type/">
               <span data-copy="ko">한글 패치 작업의 실제 대화</span><span data-copy="en" lang="en" hidden>Conversations from Korean patch projects</span>
-              <span data-copy="ko">AI에게 맡길 일과 사람이 판단할 일</span><span data-copy="en" lang="en" hidden>What to delegate to AI and what to decide yourself</span>
+              <span class="arrow" aria-hidden="true"></span>
             </a>
             <a href="/notes/work-evolution/">
               <span data-copy="ko">한글 패치를 만들며 바꾼 작업 방식</span><span data-copy="en" lang="en" hidden>How the translation workflow changed</span>
-              <span data-copy="ko">게임과 도구를 만들며 쌓인 기술 기록</span><span data-copy="en" lang="en" hidden>Technical notes from building patches and tools</span>
+              <span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
-          <a href="/notes/" class="text-link"><span data-copy="ko">글 목록</span><span data-copy="en" lang="en" hidden>All notes</span> →</a>
         </div>
       </section>
 
-      <section
-        id="about"
-        class="section about-section"
-        data-navigation-section="about"
-        aria-labelledby="about-heading"
-      >
+      <section id="about" class="section" data-navigation-section="about" aria-labelledby="about-heading">
         <div class="page-shell about-layout">
           <div>
             <h2 id="about-heading">mcpads</h2>
-            <p data-copy="ko">
-              소스 코드나 제작 도구가 남아 있지 않은 게임도 다시 이해하고 수정할 수 있기를 바랍니다.
-              AI와 함께 코드를 분석하고, 한글 패치를 만들고, 에뮬레이터와 컴파일러 도구를 개발합니다.
-              이곳에 그 작업물과 기록을 모읍니다.
-            </p>
-            <p data-copy="en" lang="en" hidden>
-              I want games to remain understandable and modifiable even when their source code and original tools are gone.
-              I work with AI to analyze code, make Korean patches, and develop emulator and compiler tools.
-              This site collects that work and the notes behind it.
-            </p>
+            <p data-copy="ko">소스 코드가 남아 있지 않은 게임을 AI와 함께 분석합니다.</p>
+            <p data-copy="en" lang="en" hidden>I work with AI to study games whose source code is lost.</p>
           </div>
-          <div class="contact-panel">
-            <span>CONTACT</span>
-            <p data-copy="ko">GitHub가 기본 연락 및 활동 채널입니다.</p>
-            <p data-copy="en" lang="en" hidden>GitHub is the primary channel for contact and activity.</p>
-            <a href="https://github.com/mcpads" target="_blank" rel="noopener noreferrer">
-              <span>github.com/mcpads</span><span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <a class="button" href="https://github.com/mcpads">github.com/mcpads <span class="arrow external" aria-hidden="true"></span></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="page-shell footer-layout">
-        <p data-copy="ko">게임명과 회사명은 각 원작 권리자에게 귀속됩니다. 팬 번역 프로젝트는 비상업적이며 ROM이나 저작 자산을 배포하지 않습니다.</p>
-        <p data-copy="en" lang="en" hidden>Game and company names belong to their respective owners. Fan translations are non-commercial and distribute no ROMs or copyrighted game assets.</p>
+        <p data-copy="ko">비영리 팬 번역입니다. 게임명과 회사명은 각 권리자에게 귀속됩니다. ROM과 원본 자산은 배포하지 않습니다.</p>
+        <p data-copy="en" lang="en" hidden>Non-commercial fan translations. All names belong to their owners. No ROMs or original game assets are distributed.</p>
         <div>
-          <a href="https://github.com/mcpads" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://github.com/mcpads/mcpads.github.io" target="_blank" rel="noopener noreferrer">Site source ↗</a>
+          <a href="https://github.com/mcpads/mcpads.github.io">Site source ↗</a>
           <span>© <span data-current-year>2026</span> mcpads</span>
+          <a class="back-top" href="#top"><span data-copy="ko">맨 위로</span><span data-copy="en" lang="en" hidden>Top</span> ↑</a>
         </div>
       </div>
     </footer>
